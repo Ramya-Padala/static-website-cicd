@@ -22,17 +22,8 @@ pipeline {
       stage('Deploy') {
             steps {
               echo 'Deploy Apache Application'
-              sh 'docker run -d --name apache-website -p 8090:80 httpd:latest'
+             sh 'docker compose up -d --build'
       }
-    } 
-    stage('Deploy with Docker Compose') {
-    steps {
-        sh '''
-            docker compose config
-            docker compose up -d --build
-            docker compose ps
-        '''
-    }
-}
+      }
   }
 }
